@@ -28,5 +28,3 @@ Structures expand and contract due to temperature changes and heavy loads, creat
 * **DS18B20 / I2C Temp Sensor:** Measures metal surface temperature for software thermal compensation.
 
 ---
-
-## 3. Circuit Wiring
