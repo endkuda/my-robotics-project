@@ -54,11 +54,11 @@ $$\varepsilon_{real} = \varepsilon_{measured} - \left[ \alpha \cdot (T - T_0) \r
 ---
 
 ## 6. Video Demonstration
-* [Link to Video Demo on YouTube / Google Drive] *(Insert your 2-5 minute video link here)*
 
 ---
 
 ## 7. References
-* **Texas Instruments:** ADS1115 16-Bit ADC Datasheet.
-* **National Instruments:** Fundamentals of Strain Gauge Measurements (Quarter-Bridge Theory).
+* **Similar Product:** [ADS1115 16-Bit ADC Datasheet](https://www.beanair.com/wireless-iot-daq-milli-voltage
+sensors-faq.html).
+* **Similar Product:** [Fundamentals of Strain Gauge Measurements (Quarter-Bridge Theory)](https://resensys.com/senspot-strain.html).
 * **Micro-Measurements:** Technical Note TN-504 (Thermal Drift & Self-Heating Control).
