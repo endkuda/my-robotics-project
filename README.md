@@ -1,3 +1,4 @@
+<img width="1097" height="426" alt="image" src="https://github.com/user-attachments/assets/14fd405f-d164-4aec-a1a1-9d5bfe41e0ef" />
 # Wireless Strain Gauge Node: Real-Time Structural Expansion Monitoring
 
 **Author:** Kudaibergen Gainazarov  
