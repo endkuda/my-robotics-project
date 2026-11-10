@@ -1,4 +1,3 @@
-<img width="1097" height="426" alt="image" src="https://github.com/user-attachments/assets/14fd405f-d164-4aec-a1a1-9d5bfe41e0ef" />
 # Wireless Strain Gauge Node: Real-Time Structural Expansion Monitoring
 
 **Author:** Kudaibergen Gainazarov  
@@ -29,3 +28,5 @@ Structures expand and contract due to temperature changes and heavy loads, creat
 * **DS18B20 / I2C Temp Sensor:** Measures metal surface temperature for software thermal compensation.
 
 ---
+## 3. Circuit Wiring
+<img width="1097" height="426" alt="image" src="https://github.com/user-attachments/assets/14fd405f-d164-4aec-a1a1-9d5bfe41e0ef" />
