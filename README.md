@@ -61,4 +61,4 @@ $$\varepsilon_{real} = \varepsilon_{measured} - \left[ \alpha \cdot (T - T_0) \r
 * **Similar Product:** [ADS1115 16-Bit ADC Datasheet](https://www.beanair.com/wireless-iot-daq-milli-voltage
 sensors-faq.html).
 * **Similar Product:** [Fundamentals of Strain Gauge Measurements (Quarter-Bridge Theory)](https://resensys.com/senspot-strain.html).
-* **Micro-Measurements:** Technical Note TN-504 (Thermal Drift & Self-Heating Control).
+* **Sensor Installation Guide:** [Technical Note TN-504 (Thermal Drift & Self-Heating Control).](https://youtu.be/4B7-UZFfj1Y?si=XuAnztHvICQoOpef)
