@@ -42,7 +42,7 @@ The full simulation sketch is located in `main.ino`.
 4. Adjust the **Potentiometer** and **TMP36** temperature slider to observe live `Temp`, `Measured Strain`, `Thermal Drift`, and `Compensated Strain` values.
 
 ## 6. Video Demonstration
-- **Demo Video Link:** https://drive.google.com/drive/folders/1ai9cQXoPXB8--Gaw-ahNCaH2oCr1FYBG?usp=sharing
+- **Demo Video Folder / Recording:** [Google Drive Link](https://drive.google.com/drive/folders/1ai9cQXoPXB8--Gaw-ahNCaH2oCr1FYBG?usp=sharing)
 
 ## 7. References
 - [BeanAir — Millivolt & Strain Telemetry FAQ](https://www.beanair.com/wireless-iot-daq-milli-voltage-sensors-faq.html)
