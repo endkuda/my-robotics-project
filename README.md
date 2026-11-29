@@ -1,64 +1,50 @@
 # Wireless Strain Gauge Node: Real-Time Structural Expansion Monitoring
 
 **Author:** Kudaibergen Gainazarov  
-**Project Goal:** Monitor structural expansion, heat changes, and mechanical strain on bridges and building beams in real time using low-cost hardware.
-
----
+**Project Goal:** Monitor structural expansion, temperature changes, and mechanical strain on bridges and structural beams in real time using low-cost hardware and thermal drift compensation.
 
 ## 1. Project Overview & Key Engineering Question
+Structures expand and contract due to ambient temperature changes and mechanical loads, which can cause fatigue and micro-cracks over time. Traditional wired monitoring systems are often expensive and complex to install.
 
-Structures expand and contract due to temperature changes and heavy loads, creating micro-cracks over time. Traditional wired systems are expensive and difficult to install. 
+**Key Research Question:**  
+*"What bridge circuit excitation frequency minimizes thermal drift errors in resistive strain gauges?"*
 
-### The Key Research Question:
-> **"What bridge circuit excitation frequency minimizes thermal drift errors in resistive strain gauges?"**
+**Summary of Findings:**
+- **Low-Frequency Pulsed DC (1–10 Hz)** best minimizes thermal drift in practice.
+- **Why Continuous DC has drawbacks:** Constant voltage causes Joule self-heating ($P = I^2 R$) in the resistive element, creating a false thermal offset.
+- **Why High-Frequency AC has drawbacks:** High frequencies introduce parasitic capacitance, phase shifts, and signal noise over longer cable runs.
+- **Approach:** Pulsed excitation powers the sensing path only during sampling to reduce self-heating, while a software model compensates for temperature shifts relative to a baseline temperature ($25\,^\circ\text{C}$).
 
-### The Answer:
-* **Low-Frequency Pulsed DC (1–10 Hz)** minimizes thermal drift best.
-* **Why Continuous DC fails:** Continuous voltage causes Joule self-heating ($P = I^2 R$) inside the strain gauge foil, creating a false temperature shift.
-* **Why High-Frequency AC fails:** High frequencies add unwanted parasitic capacitance and noise in long wire connections.
-* **Conclusion:** Pulsed DC turns the bridge on only during the reading moment. This stops self-heating, while a software algorithm removes any remaining room-temperature shift.
+## 2. Hardware Architecture & Simulation Setup
+- **Current Tinkercad Simulation:** Built around an **Arduino Uno R3**, using a **Potentiometer** to simulate bridge/strain signal variations, a **TMP36** sensor to simulate temperature changes, and an **LED (with a 220 Ω resistor)** on digital pin `5` to visualize pulsed excitation.
+- **Target / Full Hardware Concept:** A quarter-bridge strain gauge ($120\,\Omega$ / $350\,\Omega$) with precision bridge resistors, a 16-bit **ADS1115** ADC for differential measurement, a temperature sensor, and a wireless microcontroller for remote telemetry.
 
----
-
-## 2. Hardware Architecture
-
-* **Quarter-Bridge Strain Gauge:** One 120Ω / 350Ω strain sensor attached to the metal beam, connected with 3 precision resistors to complete the Wheatstone bridge.
-* **ADS1115 (16-bit ADC):** Reads microvolt/millivolt differential voltage outputs using its internal PGA amplifier.
-* **Wireless Microcontroller:** Controls bridge power gating, reads sensor data via I2C, and sends live measurements over Wi-Fi.
-* **DS18B20 / I2C Temp Sensor:** Measures metal surface temperature for software thermal compensation.
-
----
 ## 3. Circuit Wiring
-<img width="1097" height="426" alt="image" src="https://github.com/user-attachments/assets/14fd405f-d164-4aec-a1a1-9d5bfe41e0ef" />
----
+- **Potentiometer (Strain simulation):** Left pin to `GND`, right pin to `5V`, middle (wiper) pin to `A0`.
+- **TMP36 Temperature Sensor:** Left pin to `5V`, right pin to `GND`, middle pin to `A1`.
+- **Status / Excitation Indicator LED:** Digital pin `5` -> `220 Ω` resistor -> LED Anode (`+`), LED Cathode (`-`) -> `GND`.
+- **Schematic Image:** See wiring screenshot in `media/` (e.g., `media/circuit.png`).
 
 ## 4. Software Implementation (C++ / Arduino)
+The controller runs at `9600` baud, triggers a brief pulse on pin `5` before reading the strain input (`A0`), reads temperature from `A1`, calculates microstrain ($\mu\varepsilon$) and thermal drift, and prints compensated strain to the Serial Monitor.
 
-The controller wakes up, turns on the bridge power for a few milliseconds, takes differential samples from the ADS1115, measures temperature, applies drift correction, and powers down the bridge to prevent heat build-up.
+- **Micro-Strain Formula:**
+  $$\text{Strain } (\mu\varepsilon) = \frac{4 \cdot V_{\text{out}}}{\text{GF} \cdot V_{\text{ex}}} \times 10^6$$
+- **Thermal Drift Compensation Formula:**
+  $$\varepsilon_{\text{compensated}} = \varepsilon_{\text{measured}} - \alpha \cdot (T - T_0)$$
 
-### Micro-Strain Calculation Formula:
-$$\text{Strain } (\varepsilon) = \frac{4 \cdot V_{out}}{\text{GF} \cdot V_{ex}}$$
-
-### Thermal Drift Compensation Formula:
-$$\varepsilon_{real} = \varepsilon_{measured} - \left[ \alpha \cdot (T - T_0) \right]$$
-
----
+The full simulation sketch is located in `main.ino`.
 
 ## 5. How to Setup & Run
-
-1. **Hardware Assembly:** Glue the strain gauge onto a test metal bar. Connect the 3 bridge resistors and wire the differential outputs to `A0` and `A1` of the ADS1115.
-2. **Library Installation:** Install `Adafruit_ADS1X15` in the Arduino IDE.
-3. **Upload Code:** Open `src/main.ino`, set your Wi-Fi credentials, and upload to the board.
-4. **Data Monitoring:** Open Serial Monitor at 115200 baud to see real-time micro-strain and temperature values.
-
----
+1. Open the circuit in **Tinkercad Circuits** (or recreate the wiring above).
+2. Paste or open the code from `main.ino` in the code editor.
+3. Click **Start Simulation** and open the **Serial Monitor** at **9600 baud**.
+4. Adjust the **Potentiometer** and **TMP36** temperature slider to observe live `Temp`, `Measured Strain`, `Thermal Drift`, and `Compensated Strain` values.
 
 ## 6. Video Demonstration
-
----
+- **Demo Video Link:** `[Add your YouTube or Google Drive link here]` (2–5 minutes showing circuit operation, pulsed indicator, and Serial Monitor updates).
 
 ## 7. References
-* **Similar Product:** [ADS1115 16-Bit ADC Datasheet](https://www.beanair.com/wireless-iot-daq-milli-voltage
-sensors-faq.html).
-* **Similar Product:** [Fundamentals of Strain Gauge Measurements (Quarter-Bridge Theory)](https://resensys.com/senspot-strain.html).
-* **Sensor Installation Guide:** [Technical Note TN-504 (Thermal Drift & Self-Heating Control).](https://youtu.be/4B7-UZFfj1Y?si=XuAnztHvICQoOpef)
+- [BeanAir — Millivolt & Strain Telemetry FAQ](https://www.beanair.com/wireless-iot-daq-milli-voltage-sensors-faq.html)
+- Fundamentals of Wheatstone Bridge & Quarter-Bridge Strain Gauge Theory
+- Application Notes on Strain Gauge Self-Heating & Thermal Drift Compensation
