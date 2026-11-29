@@ -1,4 +1,4 @@
-г# Wireless Strain Gauge Node: Real-Time Structural Expansion Monitoring
+# Wireless Strain Gauge Node: Real-Time Structural Expansion Monitoring
 
 **Author:** Kudaibergen Gainazarov  
 **Project Goal:** Monitor structural expansion, temperature changes, and mechanical strain on bridges and structural beams in real time using low-cost hardware and thermal drift compensation.
