@@ -1,58 +1,63 @@
-#include <Wire.h>
-#include <Adafruit_ADS1X15.h>
+const int EXCITATION_PIN = 5;
+const int STRAIN_PIN = A0;
+const int TEMP_PIN = A1;
 
-#define BRIDGE_POWER_PIN 5
-Adafruit_ADS1115 ads;
-
-const float VEX = 3.3;
-const float GF = 2.0;
-const float ALPHA_DRIFT = 1.5;
-const float T0 = 25.0;
+const float GAUGE_FACTOR = 2.0;
+const float BASELINE_TEMP = 25.0;
+const float THERMAL_COEFF = 1.5;
 
 void setup() {
-  Serial.begin(115200);
-  pinMode(BRIDGE_POWER_PIN, OUTPUT);
-  digitalWrite(BRIDGE_POWER_PIN, LOW);
+  Serial.begin(9600);
+  pinMode(EXCITATION_PIN, OUTPUT);
+  digitalWrite(EXCITATION_PIN, LOW);
 
-  if (!ads.begin()) {
-    Serial.println("Error: Could not find ADS1115 ADC chip!");
-    while (1);
-  }
-
-  ads.setGain(GAIN_SIXTEEN);
-  Serial.println("Wireless Strain Gauge Node initialized successfully.");
+  Serial.println("Wireless Strain Gauge Node - Tinkercad Simulation");
+  Serial.println("Rotate Potentiometer for strain, change TMP36 for temperature.");
+  Serial.println("----------------------------------------------------------------");
 }
 
-float getRawStrain() {
-  digitalWrite(BRIDGE_POWER_PIN, HIGH);
+float readTemperatureC() {
+  int rawTemp = analogRead(TEMP_PIN);
+  float voltage = rawTemp * (5.0 / 1023.0);
+  float tempC = (voltage - 0.5) * 100.0;
+  return tempC;
+}
+
+float readStrainMicro() {
+  digitalWrite(EXCITATION_PIN, HIGH);
   delay(10);
 
-  int16_t rawADC = ads.readADC_Differential_0_1();
-  float vout = ads.computeVolts(rawADC);
+  int rawStrain = analogRead(STRAIN_PIN);
+  float voltage = rawStrain * (5.0 / 1023.0);
 
-  digitalWrite(BRIDGE_POWER_PIN, LOW);
+  digitalWrite(EXCITATION_PIN, LOW);
 
-  float rawStrain = (4.0 * vout) / (GF * VEX) * 1e6;
-  return rawStrain;
-}
-
-float applyThermalCompensation(float rawStrain, float currentTemp) {
-  float thermalError = ALPHA_DRIFT * (currentTemp - T0);
-  float correctedStrain = rawStrain - thermalError;
-  return correctedStrain;
+  float centeredVoltage = voltage - 2.5;
+  float microStrain = (centeredVoltage / (GAUGE_FACTOR * 5.0)) * 1000000.0;
+  return microStrain;
 }
 
 void loop() {
-  float currentTemp = 25.5;
-  float rawStrain = getRawStrain();
-  float realStrain = applyThermalCompensation(rawStrain, currentTemp);
+  float tempC = readTemperatureC();
+  float measuredStrain = readStrainMicro();
 
-  Serial.print("Raw Strain: ");
-  Serial.print(rawStrain);
-  Serial.print(" uE | Temp: ");
-  Serial.print(currentTemp);
-  Serial.print(" C | Corrected Strain: ");
-  Serial.print(realStrain);
+  float thermalDrift = THERMAL_COEFF * (tempC - BASELINE_TEMP);
+  float compensatedStrain = measuredStrain - thermalDrift;
+
+  Serial.print("Temp: ");
+  Serial.print(tempC, 1);
+  Serial.print(" C | ");
+
+  Serial.print("Measured Strain: ");
+  Serial.print(measuredStrain, 1);
+  Serial.print(" uE | ");
+
+  Serial.print("Thermal Drift: ");
+  Serial.print(thermalDrift, 1);
+  Serial.print(" uE | ");
+
+  Serial.print("Compensated Strain: ");
+  Serial.print(compensatedStrain, 1);
   Serial.println(" uE");
 
   delay(1000);
